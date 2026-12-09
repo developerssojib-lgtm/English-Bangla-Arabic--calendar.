@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calendar - Compact</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Hind Siliguri',sans-serif}
+body{background:#f1f4f2;padding-bottom:12px}
+body[dir="rtl"]{direction:rtl}
+.top{background:linear-gradient(135deg,#0a7a3a,#00a651);color:#fff;padding:14px 12px 16px;border-radius:0 0 20px 20px}
+.top-in{max-width:950px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.logo{font-size:20px;font-weight:700;line-height:1.1}
+.logo small{font-size:11px;opacity:.9;font-weight:500;display:block}
+.pill{background:#fff;color:#0a7a3a;border:none;padding:7px 12px;border-radius:999px;font-weight:700;font-size:13px;cursor:pointer}
+.hero{text-align:center;margin-top:10px}
+.hero h1{font-size:22px}
+.hero p{font-size:12px;opacity:.95}
+.hijri{font-family:'Amiri',serif;font-size:16px;margin-top:2px}
+.wrap{max-width:950px;margin:10px auto;padding:0 8px}
+/* TOP BAR - COMPACT */
+.bar{background:#fff;padding:8px;border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.05);display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:center}
+.bar input,.bar select{padding:7px 8px;border-radius:10px;border:1px solid #ddd;font-size:13px;font-weight:600;outline:none}
+.bar input{width:80px;text-align:center}
+.bar button{padding:7px 10px;border-radius:10px;border:none;background:#0a7a3a;color:#fff;font-weight:700;cursor:pointer;font-size:13px}
+.bar button.gray{background:#eee;color:#111}
+.notice{background:#fffbe6;border:1px solid #ffe08a;padding:8px;border-radius:10px;font-size:12px;text-align:center;margin:8px 0}
+/* GRID - 3 COLUMNS EVEN ON MOBILE = 12 MONTHS IN ONE SCREEN */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.card{border-radius:14px;padding:10px 8px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.06);position:relative;overflow:hidden;background:#fff;border-top:4px solid #0a7a3a}
+.card:hover{transform:translateY(-2px)}
+/* 3 MONTHS 3 COLORS */
+.card.c1{border-top-color:#0a7a3a}.card.c1 h3{color:#0a7a3a}
+.card.c2{border-top-color:#ff7a00}.card.c2 h3{color:#e86e00}
+.card.c3{border-top-color:#2563eb}.card.c3 h3{color:#2563eb}
+.card h3{font-size:17px;line-height:1}
+.card .bn{font-size:11px;font-weight:600;color:#333;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .ar{font-size:11px;font-weight:600;color:#777;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .days{font-size:10px;color:#999;margin-top:4px}
+.card .num{font-size:22px;font-weight:700;opacity:.08;position:absolute;right:6px;bottom:0}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:99}
+.modal.open{display:flex}
+.sheet{background:#fff;width:100%;max-width:700px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:14px}
+.sheet-head{display:flex;justify-content:space-between;align-items:center}
+.close{font-size:26px;border:none;background:none;cursor:pointer}
+.cal{width:100%;border-collapse:collapse;margin-top:10px}
+.cal th{padding:6px;font-size:11px;color:#888}
+.cal td{border:1px solid #eee;padding:4px 1px;text-align:center;height:48px;vertical-align:top;cursor:pointer;font-size:12px}
+.cal td.today{background:#0a7a3a;color:#fff}
+.cal td.today .b,.cal td.today .h{color:#fff!important}
+.cal .en{font-weight:700;font-size:13px}
+.cal .b{font-size:10px;color:#0a7a3a;line-height:1}
+.cal .h{font-size:10px;color:#e67e00;line-height:1}
+.detail{margin-top:10px;background:#f6fffa;border:1px solid #d6f2e2;padding:10px;border-radius:12px;text-align:center;font-size:13px}
+.footer{text-align:center;color:#999;font-size:11px;margin-top:10px}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="top-in">
+  <div class="logo"><span id="logoTitle">Calendar</span><small id="logoSub">2026 • 1432-33 • 1447-48</small></div>
+  <button class="pill" onclick="goToday()" id="todayBtn">Today ↗</button>
+</div>
+<div class="hero"><p id="todayEn">—</p><h1 id="todayBn">—</h1><div class="hijri" id="todayHijri">—</div></div></div>
+
+<div class="wrap">
+  <div class="bar">
+    <button onclick="changeYear(-1)">◀</button>
+    <input type="number" id="yearInput" value="2026" onchange="setYearFromInput()">
+    <button onclick="changeYear(1)">▶</button>
+    <select id="langSelect" onchange="setLang(this.value)">
+      <option value="en" selected>English</option>
+      <option value="bn">বাংলা</option>
+      <option value="ar">العربية</option>
+      <option value="hi">हिन्दी</option>
+    </select>
+    <select id="hijriAdj" onchange="render()">
+      <option value="0">Hijri: Auto</option>
+      <option value="-1">Hijri: -1</option>
+      <option value="1">Hijri: +1</option>
+    </select>
+  </div>
+  <div class="notice" id="moonNotice">🌙 Hijri auto from moon • If Bangladesh moon is 1 day late, use +1 / -1</div>
+  <div class="grid" id="grid"></div>
+  <div class="footer">Compact Calendar • S Sojib • Unlimited Year</div>
+</div>
+
+<div class="modal" id="modal" onclick="if(event.target==this)closeModal()"><div class="sheet">
+  <div class="sheet-head"><h2 id="modalTitle">—</h2><button class="close" onclick="closeModal()">×</button></div>
+  <p id="modalSub" style="color:#666;font-size:13px"></p>
+  <table class="cal"><thead><tr id="weekHead"></tr></thead><tbody id="calBody"></tbody></table>
+  <div class="detail" id="detail">Click a date</div>
+</div></div>
+
+<script>
+let currentYear=2026;
+let lang='en'; // DEFAULT ENGLISH
+
+const I18N={
+  en:{title:'Calendar',today:'Today ↗',weekdays:['Sat','Sun','Mon','Tue','Wed','Thu','Fri'],months:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],fullMonths:["January","February","March","April","May","June","July","August","September","October","November","December"],click:'Click a date',notice:'🌙 Hijri auto from moon • If Bangladesh moon is 1 day late, use +1 / -1'},
+  bn:{title:'ক্যালেন্ডার',today:'আজকে ↗',weekdays:['শনি','রবি','সোম','মঙ্গল','বুধ','বৃহ','শুক্র'],months:["জান","ফেব","মার্চ","এপ্রি","মে","জুন","জুলা","আগ","সেপ","অক্টো","নভে","ডিসে"],fullMonths:["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"],click:'একটি তারিখে ক্লিক করো',notice:'🌙 হিজরি চাঁদ থেকে অটো • বাংলাদেশে চাঁদ ১ দিন পরে হলে +১ / -১ দাও'},
+  ar:{title:'التقويم',today:'اليوم ↗',weekdays:['سبت','أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة'],months:["ينا","فبر","مار","أبر","ماي","يون","يول","أغس","سبت","أكت","نوف","ديس"],fullMonths:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],click:'اضغط على تاريخ',notice:'🌙 هجري حسب القمر • إذا تأخر الهلال يوما استخدم +1 / -1'},
+  hi:{title:'कैलेंडर',today:'आज ↗',weekdays:['शनि','रवि','सोम','मंगल','बुध','गुरु','शुक्र'],months:["जन","फ़र","मार्च","अप्रै","मई","जून","जुला","अग","सित","अक्टू","नव","दिस"],fullMonths:["जनवरी","फ़रवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"],click:'किसी तारीख पर क्लिक करो',notice:'🌙 हिजरी चाँद से ऑटो • बांग्लादेश में 1 दिन बाद हो तो +1 / -1 दो'}
+};
+const hijriBnMap={"Muharram":"মহররম","Safar":"সফর","Rabiʿ al-awwal":"রবি আউ","Rabiʿ al-thani":"রবি সানি","Jumada al-ula":"জুমা উলা","Jumada al-akhirah":"জুমা আখি","Rajab":"রজব","Shaʿban":"শাবান","Ramadan":"রমজান","Shawwal":"শাওয়াল","Dhu al-Qaʿdah":"জিলকদ","Dhu al-Hijjah":"জিলহজ"};
+const hijriShortEn={"Muharram":"Muharram","Safar":"Safar","Rabiʿ al-awwal":"Rabi I","Rabiʿ al-thani":"Rabi II","Jumada al-ula":"Jumada I","Jumada al-akhirah":"Jumada II","Rajab":"Rajab","Shaʿban":"Shaban","Ramadan":"Ramadan","Shawwal":"Shawwal","Dhu al-Qaʿdah":"Dhul-Qadah","Dhu al-Hijjah":"Dhul-Hijjah"};
+
+function toBnNum(n){return String(n).replace(/[0-9]/g,d=>"০১২৩৪৫৬৭৮৯"[d])}
+function locNum(n){if(lang=='bn')return toBnNum(n);if(lang=='ar')return String(n).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);if(lang=='hi')return String(n).replace(/[0-9]/g,d=>"०१२३४५६७८९"[d]);return String(n)}
+// SHORT DATE: only day + short month, no long year text
+function shortBn(d){
+  try{
+    if(lang=='bn') return new Intl.DateTimeFormat('bn-BD',{day:'numeric',month:'short'}).format(d);
+    if(lang=='ar') return new Intl.DateTimeFormat('ar-SA',{day:'numeric',month:'short'}).format(d);
+    if(lang=='hi') return new Intl.DateTimeFormat('hi-IN',{day:'numeric',month:'short'}).format(d);
+    return new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short'}).format(d);
+  }catch(e){return d.toLocaleDateString()}
+}
+function fmtHijri(d,adj=0){let dd=new Date(d);dd.setDate(dd.getDate()+adj);try{let p=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).formatToParts(dd);return {day:p.find(x=>x.type=='day')?.value,month:p.find(x=>x.type=='month')?.value,year:p.find(x=>x.type=='year')?.value}}catch(e){return{day:'',month:'',year:''}}}
+function hijriShort(d){let h=fmtHijri(d,parseInt(document.getElementById('hijriAdj').value||0));let m=lang=='bn'?(hijriBnMap[h.month]||h.month):(hijriShortEn[h.month]||h.month);return `${locNum(h.day)} ${m}`}
+
+function setLang(v){lang=v;document.body.dir=(v=='ar'?'rtl':'ltr');document.getElementById('logoTitle').textContent=I18N[v].title;document.getElementById('todayBtn').textContent=I18N[v].today;document.getElementById('moonNotice').innerHTML=I18N[v].notice;render()}
+function changeYear(d){currentYear+=d;document.getElementById('yearInput').value=currentYear;render()}
+function setYearFromInput(){let v=parseInt(document.getElementById('yearInput').value);if(!isNaN(v)){currentYear=v;render()}}
+function goToday(){let n=new Date();currentYear=n.getFullYear();document.getElementById('yearInput').value=currentYear;openMonth(n.getMonth());render()}
+
+function render(){
+  let now=new Date();
+  document.getElementById('todayEn').textContent=now.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+  document.getElementById('todayBn').textContent=shortBn(now)+" • "+locNum(currentYear);
+  document.getElementById('todayHijri').textContent="🌙 "+hijriShort(now)+" • "+fmtHijri(now).year+" Hijri";
+  document.getElementById('logoSub').textContent=locNum(currentYear)+" • "+shortBn(now);
+  let grid=document.getElementById('grid');grid.innerHTML="";
+  for(let m=0;m<12;m++){
+    let first=new Date(currentYear,m,1);let last=new Date(currentYear,m+1,0);
+    let colorClass='c'+((m%3)+1); // 3 MONTHS 3 COLORS
+    let card=document.createElement('div');card.className='card '+colorClass;card.onclick=()=>openMonth(m);
+    card.innerHTML=`<h3>${I18N[lang].months[m]} ${locNum(currentYear)}</h3><div class="bn">${shortBn(first)} - ${shortBn(last)}</div><div class="ar">🌙 ${hijriShort(first)} - ${hijriShort(last)}</div><div class="days">${locNum(last.getDate())} ${lang=='bn'?'দিন':lang=='ar'?'يوم':lang=='hi'?'दिन':'days'}</div><div class="num">${m+1}</div>`;
+    grid.appendChild(card);
+  }
+}
+function openMonth(m){
+  let first=new Date(currentYear,m,1);let last=new Date(currentYear,m+1,0);
+  document.getElementById('modalTitle').textContent=I18N[lang].fullMonths[m]+" "+locNum(currentYear);
+  document.getElementById('modalSub').textContent=shortBn(first)+" • "+hijriShort(first);
+  document.getElementById('weekHead').innerHTML=I18N[lang].weekdays.map(w=>`<th>${w}</th>`).join('');
+  let body=document.getElementById('calBody');body.innerHTML="";let start=(first.getDay()+1)%7;let row=document.createElement('tr');
+  for(let i=0;i<start;i++)row.appendChild(document.createElement('td'));
+  let today=new Date();
+  for(let d=1;d<=last.getDate();d++){let date=new Date(currentYear,m,d);let td=document.createElement('td');if(date.toDateString()==today.toDateString())td.className='today';td.innerHTML=`<div class="en">${locNum(d)}</div><div class="b">${shortBn(date)}</div><div class="h">${hijriShort(date)}</div>`;td.onclick=()=>{document.getElementById('detail').innerHTML=`<b>${shortBn(date)} ${locNum(currentYear)}</b> • 🌙 ${hijriShort(date)}`};row.appendChild(td);if((start+d)%7==0){body.appendChild(row);row=document.createElement('tr')}}
+  if(row.children.length)body.appendChild(row);
+  document.getElementById('detail').textContent=I18N[lang].click;
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+render();
+</script>
+</body>
+</html>
