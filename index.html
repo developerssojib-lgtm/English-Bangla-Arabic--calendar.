@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#047857">
+<title>বাংলাদেশ ক্যালেন্ডার | English • বাংলা • আরবি</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%;overflow-x:hidden;background:linear-gradient(145deg,#cbd5e1,#e2e8f0 50%,#cbd5e1);color:#1e293b}
+body{display:flex;justify-content:center}.app-shell{width:100%;max-width:480px;min-height:100vh;background:#f1f5f9;box-shadow:0 10px 30px #0f172a29;display:flex;flex-direction:column}
+.top-app-bar{background:linear-gradient(90deg,#065f46,#047857 55%,#059669);color:white;padding:10px;display:flex;align-items:center;justify-content:space-between;gap:6px;position:sticky;top:0;z-index:5;box-shadow:0 3px 10px #04785740}
+.bar-left,.bar-right,.bar-center{display:flex;align-items:center;gap:6px}.bar-left{min-width:0}.bar-center{flex:1;justify-content:center}.app-title{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button{cursor:pointer}.icon-btn,.year-arrow{background:#ffffff30;color:white;border:1px solid #ffffff55;border-radius:9px;font-weight:700}.icon-btn{width:32px;height:32px;font-size:17px}.lang-switcher{display:flex;background:#064e3bb3;border:1px solid #ffffff99;border-radius:20px;padding:3px;gap:2px}.lang-btn{background:transparent;color:#ecfdf5;border:0;padding:6px 9px;border-radius:16px;font-size:12px;font-weight:700}.lang-btn.active{background:#fef08a;color:#064e3b}.pill-btn{background:white;color:#047857;border:0;padding:7px 10px;border-radius:16px;font-size:12px;font-weight:700}
+.home-view{display:flex;flex-direction:column;flex:1}.home-view.hidden{display:none}.year-hero{background:linear-gradient(180deg,#047857 0%,#059669 65%,#f1f5f9 65%);padding:16px 14px 10px;text-align:center}.year-selector{display:inline-flex;align-items:center;gap:14px;margin-bottom:7px}.year-arrow{width:34px;height:34px;border-radius:50%;font-size:15px}.year-heading{color:white;font-size:24px;font-weight:800;text-shadow:0 2px 4px #0004}.year-sub-info{display:inline-block;color:#064e3b;background:linear-gradient(white,#ecfdf5);font-size:12px;font-weight:700;padding:5px 14px;border-radius:999px;border:1px solid #a7f3d0}
+.months-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:4px 14px 28px}.month-card{background:linear-gradient(white,#f8fafc);border-radius:17px;padding:19px 9px 14px;display:flex;flex-direction:column;align-items:center;text-align:center;box-shadow:0 5px 14px #0f172a14;border:1px solid #e2e8f0;position:relative;min-height:125px}.month-card.current-month-card{background:linear-gradient(#ecfdf5,#d1fae5);border:2px solid #059669;padding-top:25px}.current-badge{position:absolute;top:6px;right:7px;background:#059669;color:white;font-size:10px;padding:2px 7px;border-radius:99px}.cal-svg-icon{font-size:28px;margin-bottom:5px}.card-primary-name{font-size:16px;font-weight:800;color:#047857}.card-secondary-name{font-size:11px;font-weight:700;margin-top:4px;display:flex;flex-direction:column;gap:2px}.date-en{color:#1d4ed8!important}.date-bn{color:#047857!important}.date-hijri{color:#b45309!important}.card-tertiary-name{font-size:10px;color:#b45309;font-weight:600;margin-top:2px}
+.month-view{display:none;flex-direction:column;flex:1;padding:9px 8px 24px}.month-view.active{display:flex;animation:fadeIn .18s}@keyframes fadeIn{from{opacity:.5}to{opacity:1}}.compact-page{background:white;border-radius:16px;border:1px solid #cbd5e1;box-shadow:0 6px 18px #0f172a1a;overflow:hidden}.page-header{padding:9px 10px;background:linear-gradient(#f8fafc,#f1f5f9);border-bottom:1px solid #e2e8f0}.page-nav-row{display:flex;justify-content:space-between;align-items:center;gap:5px;margin-bottom:8px}.mini-nav-btn{background:white;border:1px solid #cbd5e1;color:#334155;padding:6px 8px;border-radius:8px;font-size:11px;font-weight:700}.page-titles{text-align:center}.p-title-main{font-size:20px;font-weight:800;color:#047857}.p-sub-row{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;margin-top:4px;font-size:11px;font-weight:700}.p-badge-sub1,.p-badge-sub2{padding:2px 7px;border-radius:6px}.p-badge-sub1{color:#047857;background:#ecfdf5;border:1px solid #a7f3d0}.p-badge-sub2{color:#b45309;background:#fffbeb;border:1px solid #fde68a}
+.mini-legend{display:flex;justify-content:space-between;align-items:center;padding:7px 9px;background:#f8fafc;border-bottom:1px solid #e2e8f0;gap:5px;flex-wrap:wrap}.legend-dots{display:flex;gap:5px;flex-wrap:wrap}.lang-tag{padding:3px 7px;border-radius:99px;font-size:10px;font-weight:700}.lang-tag-en{color:#1d4ed8;background:#eff6ff}.lang-tag-bn{color:#047857;background:#ecfdf5}.lang-tag-ar{color:#b45309;background:#fffbeb}.lang-tag-hol{color:#dc2626;background:#fef2f2}.hijri-mini{display:flex;align-items:center;gap:4px;font-size:11px;color:#475569}.hijri-mini button{border:1px solid #cbd5e1;background:white;border-radius:5px;padding:2px 7px;font-weight:700}.hijri-status{font-size:10px;color:#64748b;padding:6px 10px;background:#fffbeb;border-top:1px solid #fde68a;line-height:1.5}
+.mini-weekdays,.mini-days-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}.mini-weekdays{background:#f1f5f9;padding:6px 2px;font-size:11px;font-weight:700;color:#475569;border-bottom:1px solid #e2e8f0}.mini-weekdays .wk{color:#dc2626}.mini-days-grid{gap:3px;padding:5px;background:#f8fafc}.m-cell{background:white;border:1px solid #e2e8f0;border-radius:8px;min-height:58px;padding:4px 1px 3px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;position:relative;min-width:0}.m-cell.empty{background:transparent;border-color:transparent}.m-cell.weekend{background:#fffaf0;border-color:#fde68a}.m-cell.holiday,.m-cell.holiday.today{background:#ffe4e6!important;border:2px solid #e11d48!important;box-shadow:inset 0 0 0 1px #fecdd3}.m-cell.today{background:#eff6ff;border:2px solid #2563eb}.m-cell.selected{outline:2px solid #047857;outline-offset:0}.m-main-day{font-size:16px;font-weight:800;color:#047857;line-height:1.1}.m-cell.weekend .m-main-day,.m-cell.holiday .m-main-day{color:#be123c}.m-sub{width:100%;display:flex;flex-direction:column;align-items:center;line-height:1.15}.m-sub1,.m-sub2{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.m-sub1{font-size:9px}.m-sub2{font-size:8px}.h-dot{position:absolute;top:2px;right:3px;font-size:10px;line-height:1;z-index:1}.mini-selected{padding:8px 10px;background:#f0fdf4;border-top:1px solid #bbf7d0;border-bottom:1px solid #e2e8f0;font-size:11px;display:flex;justify-content:space-between;gap:5px;flex-wrap:wrap}.mini-holidays{padding:9px 10px;background:white;font-size:11px}.mini-h-title{font-weight:800;color:#b91c1c;margin-bottom:5px}.mini-h-list{display:flex;flex-direction:column;gap:5px}.mini-h-badge{display:flex;align-items:flex-start;gap:7px;background:#fff7f7;color:#991b1b;border:1px solid #fecaca;padding:6px 8px;border-radius:7px;font-size:10px;font-weight:600;line-height:1.45}.mini-h-date{min-width:54px;font-weight:800;color:#b91c1c}.mini-h-reason{flex:1}.hint{font-size:10px;color:#64748b;margin-top:7px}
+@media(max-width:360px){.lang-btn{padding:5px 6px}.pill-btn{padding:6px 7px}.m-cell{min-height:52px}.m-main-day{font-size:14px}.m-sub1{font-size:8px}}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="top-app-bar">
+    <div class="bar-left"><button class="icon-btn" id="backHomeBtn" title="সব মাস" style="display:none">←</button><span class="app-title" id="topBarTitle">ক্যালেন্ডার</span></div>
+    <div class="bar-center"><div class="lang-switcher" role="group" aria-label="ভাষা">
+      <button class="lang-btn active" id="langEnBtn" data-lang="en">EN</button><button class="lang-btn" id="langBnBtn" data-lang="bn">বাং</button><button class="lang-btn" id="langArBtn" data-lang="ar">হিজরি</button>
+    </div></div>
+    <div class="bar-right"><button class="pill-btn" id="jumpTodayBtn">আজ</button></div>
+  </header>
+  <main class="home-view" id="homeView">
+    <section class="year-hero"><div class="year-selector"><button class="year-arrow" id="prevYearBtn">◀</button><div class="year-heading" id="heroYearText"></div><button class="year-arrow" id="nextYearBtn">▶</button></div><div><div class="year-sub-info" id="heroSubText"></div></div></section>
+    <section class="months-grid" id="monthsGrid"></section>
+  </main>
+  <main class="month-view" id="monthView">
+    <section class="compact-page">
+      <div class="page-header"><div class="page-nav-row"><button class="mini-nav-btn" id="prevMonthBtn">◀ আগের মাস</button><button class="mini-nav-btn" id="allMonthsBtn">📅 ১২ মাস</button><button class="mini-nav-btn" id="nextMonthBtn">পরের মাস ▶</button></div>
+        <div class="page-titles"><div class="p-title-main" id="pTitleMain"></div><div class="p-sub-row"><span class="p-badge-sub1" id="pTitleSub1"></span><span class="p-badge-sub2" id="pTitleSub2"></span></div></div>
+      </div>
+      <div class="mini-legend"><div class="legend-dots" id="legendDots"></div><div class="hijri-mini"><span id="moonLabel">চাঁদ:</span><button id="hMinus">−১</button><span id="hOffsetVal">0</span><button id="hPlus">+১</button></div></div>
+      <div class="hijri-status" id="hijriStatus">🌙 হিজরি তারিখ: জ্যোতির্বৈজ্ঞানিক হিসাব অনুযায়ী (আনুমানিক)। জাতীয় চাঁদ দেখা কমিটির ঘোষণার সঙ্গে মিলাতে ±১ দিন সমন্বয় করুন।</div><div class="mini-weekdays" id="miniWeekdays"></div><div class="mini-days-grid" id="miniDaysGrid"></div><div class="mini-selected" id="miniSelected"></div>
+      <div class="mini-holidays"><div class="mini-h-title" id="holidayTitle">📌 এই মাসের সরকারি ছুটির তালিকা</div><div class="mini-h-list" id="miniHolidayList"></div><div class="hint">* চাঁদ দেখার ওপর নির্ভরশীল ছুটির তারিখ পরিবর্তিত হতে পারে। ২০২৬ ও ২০২৭ সালের সরকারি সাধারণ ও নির্বাহী আদেশের ছুটি যুক্ত করা হয়েছে। ঐচ্ছিক ছুটি তালিকায় নেই; ১৩ এপ্রিল ২০২৭-এর চৈত্র সংক্রান্তি শুধু তিন পার্বত্য জেলার জন্য প্রযোজ্য।</div></div>
+    </section>
+  </main>
+</div>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const bnDigits=['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+const toBn=n=>String(n).replace(/\d/g,d=>bnDigits[+d]);
+const enMonths=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const bnMonths=['বৈশাখ','জ্যৈষ্ঠ','আষাঢ়','শ্রাবণ','ভাদ্র','আশ্বিন','কার্তিক','অগ্রহায়ণ','পৌষ','মাঘ','ফাল্গুন','চৈত্র'];
+const gregorianBnMonths=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+const hijriBn=['মহররম','সফর','রবিউল আউয়াল','রবিউস সানি','জমাদিউল আউয়াল','জমাদিউস সানি','রজব','শাবান','রমজান','শাওয়াল','জিলকদ','জিলহজ'];
+const hijriEn=['Muharram','Safar','Rabi al-Awwal','Rabi al-Thani','Jumada al-Ula','Jumada al-Akhirah','Rajab','Shaban','Ramadan','Shawwal','Dhul-Qadah','Dhul-Hijjah'];
+// Hijri month names are always rendered in Bengali script.
+const hijriAr=hijriBn;
+const weekdays=['রবি','সোম','মঙ্গল','বুধ','বৃহঃ','শুক্র','শনি'];
+const weekdaysEn=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const strings={
+ en:{title:'Calendar',today:'Today',current:'Current',year:'Calendar',prev:'◀ Prev',next:'Next ▶',all:'📅 12 Months',moon:'Moon:',holiday:'📌 এই মাসের সরকারি ছুটির তালিকা',noHoliday:'No listed holiday in this month.',english:'English',bangla:'Bangla',arabic:'Hijri',hol:'Holiday'},
+ bn:{title:'ক্যালেন্ডার',today:'আজ',current:'চলতি মাস',year:'ক্যালেন্ডার',prev:'◀ আগের মাস',next:'পরের মাস ▶',all:'📅 ১২ মাস',moon:'চাঁদ:',holiday:'📌 এই মাসের সরকারি ছুটির তালিকা',noHoliday:'এই মাসে তালিকাভুক্ত ছুটি নেই।',english:'ইংরেজি',bangla:'বাংলা',arabic:'হিজরি',hol:'ছুটি'},
+ ar:{title:'ক্যালেন্ডার',today:'আজ',current:'চলতি মাস',year:'ক্যালেন্ডার',prev:'◀ আগের মাস',next:'পরের মাস ▶',all:'📅 ১২ মাস',moon:'চাঁদ:',holiday:'📌 এই মাসের সরকারি ছুটির তালিকা',noHoliday:'এই মাসে তালিকাভুক্ত ছুটি নেই।',english:'ইংরেজি',bangla:'বাংলা',arabic:'হিজরি',hol:'ছুটি'}
+};
+const holidays={
+"2026-02-04":"শবে বরাত*",
+"2026-02-21":"শহীদ দিবস ও আন্তর্জাতিক মাতৃভাষা দিবস",
+"2026-03-17":"শবে কদর*",
+"2026-03-19":"ঈদুল ফিতরের সরকারি ছুটি*",
+"2026-03-20":"জুমাতুল বিদা ও ঈদুল ফিতরের সরকারি ছুটি*",
+"2026-03-21":"ঈদুল ফিতর",
+"2026-03-22":"ঈদুল ফিতরের সরকারি ছুটি*",
+"2026-03-23":"ঈদুল ফিতরের সরকারি ছুটি*",
+"2026-03-26":"স্বাধীনতা ও জাতীয় দিবস",
+"2026-04-14":"বাংলা নববর্ষ (পহেলা বৈশাখ)",
+"2026-05-01":"মে দিবস ও বুদ্ধ পূর্ণিমা*",
+"2026-05-26":"ঈদুল আজহার সরকারি ছুটি*",
+"2026-05-27":"ঈদুল আজহার সরকারি ছুটি*",
+"2026-05-28":"ঈদুল আজহা*",
+"2026-05-29":"ঈদুল আজহার সরকারি ছুটি*",
+"2026-05-30":"ঈদুল আজহার সরকারি ছুটি*",
+"2026-05-31":"ঈদুল আজহার সরকারি ছুটি*",
+"2026-06-26":"পবিত্র আশুরা*",
+"2026-08-05":"জুলাই গণ-অভ্যুত্থান দিবস",
+"2026-08-26":"ঈদে মিলাদুন্নবী (সা.)*",
+"2026-09-04":"শুভ জন্মাষ্টমী",
+"2026-10-20":"দুর্গাপূজা (নবমী)",
+"2026-10-21":"বিজয়া দশমী",
+"2026-12-16":"বিজয় দিবস",
+"2026-12-25":"যিশুখ্রিস্টের জন্মদিন (বড়দিন)",
+// ২০২৭ সালের সরকারি ছুটি — জনপ্রশাসন মন্ত্রণালয়ের ৫ নভেম্বর ২০২৬-এর গেজেট
+"2027-01-24":"শব-ই-বরাত*",
+"2027-02-21":"শহিদ দিবস ও আন্তর্জাতিক মাতৃভাষা দিবস",
+"2027-03-05":"জুমাতুল বিদা*",
+"2027-03-07":"শব-ই-কদর*",
+"2027-03-08":"ঈদুল ফিতরের সরকারি ছুটি*",
+"2027-03-09":"ঈদুল ফিতরের সরকারি ছুটি*",
+"2027-03-10":"ঈদুল ফিতর*",
+"2027-03-11":"ঈদুল ফিতরের সরকারি ছুটি*",
+"2027-03-12":"ঈদুল ফিতরের সরকারি ছুটি*",
+"2027-03-26":"স্বাধীনতা ও জাতীয় দিবস",
+"2027-04-13":"চৈত্র সংক্রান্তি (শুধু ৩ পার্বত্য জেলায়)",
+"2027-04-14":"বাংলা নববর্ষ (পহেলা বৈশাখ)",
+"2027-05-01":"মে দিবস",
+"2027-05-15":"ঈদুল আজহার সরকারি ছুটি*",
+"2027-05-16":"ঈদুল আজহার সরকারি ছুটি*",
+"2027-05-17":"ঈদুল আজহা*",
+"2027-05-18":"ঈদুল আজহার সরকারি ছুটি*",
+"2027-05-19":"ঈদুল আজহার সরকারি ছুটি*",
+"2027-05-20":"ঈদুল আজহার সরকারি ছুটি* ও বুদ্ধ পূর্ণিমা*",
+"2027-06-16":"পবিত্র আশুরা*",
+"2027-08-05":"জুলাই গণ-অভ্যুত্থান দিবস",
+"2027-08-15":"ঈদে মিলাদুন্নবী (সা.)*",
+"2027-08-25":"শুভ জন্মাষ্টমী",
+"2027-10-09":"দুর্গাপূজা (নবমী)",
+"2027-10-10":"দুর্গাপূজা (বিজয়া দশমী)",
+"2027-11-07":"জাতীয় বিপ্লব ও সংহতি দিবস",
+"2027-12-16":"বিজয় দিবস",
+"2027-12-25":"যিশুখ্রিস্টের জন্মদিন (বড়দিন)"
+};
+function dhakaToday(){
+  const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Dhaka',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  const v={};p.forEach(x=>{if(x.type!=='literal')v[x.type]=x.value;});
+  return new Date(+v.year,+v.month-1,+v.day,12,0,0,0);
+}
+let today=dhakaToday();
+let viewYear=today.getFullYear(),viewMonth=today.getMonth(),selectedDate=new Date(today),language='en';
+const HIJRI_OFFSET_KEY='bdCalendarHijriOffsetV1';
+let hijriOffset=Number(localStorage.getItem(HIJRI_OFFSET_KEY)||0);
+if(!Number.isFinite(hijriOffset)||Math.abs(hijriOffset)>1)hijriOffset=0;
+function saveHijriOffset(){localStorage.setItem(HIJRI_OFFSET_KEY,String(hijriOffset));}
+function refreshToday(){const now=dhakaToday(),key=dateKey(now);if(key!==dateKey(today)){today=new Date(now);today.setHours(12,0,0,0);if(dateKey(selectedDate)===dateKey(new Date(today.getTime()-86400000)))selectedDate=new Date(today);viewYear=today.getFullYear();viewMonth=today.getMonth();renderHome();if($('monthView').classList.contains('active'))renderMonth();}}
+const dateKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const sameDay=(a,b)=>dateKey(a)===dateKey(b);
+function bnDate(d){
+  // Bangladesh's official revised Bengali calendar: starts 14 April.
+  let y=d.getFullYear(),start=new Date(y,3,14,12);
+  if(d<start){y--;start=new Date(y,3,14,12);}
+  let day=Math.floor((d-start)/86400000),lens=[31,31,31,31,31,31,30,30,30,30,29,30],m=0;
+  // Bangladesh revised calendar: Boishakh–Ashwin 31 days; Kartik–Magh 30; Falgun 29 (30 in Gregorian leap year); Chaitra 30.
+  const nextGregorianYear=y+1;
+  if((nextGregorianYear%4===0&&nextGregorianYear%100!==0)||nextGregorianYear%400===0)lens[10]=30;
+  while(m<11&&day>=lens[m]){day-=lens[m];m++;}
+  return {day:day+1,month:m,year:y-593};
+}
+function hijriDate(d){
+  const x=new Date(d);x.setDate(x.getDate()+hijriOffset);
+  try{
+    const fmt=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric'});
+    const parts=fmt.formatToParts(x),v={};parts.forEach(p=>{if(p.type!=='literal')v[p.type]=p.value;});
+    return {day:+v.day,month:+v.month-1,year:+v.year};
+  }catch(e){return {day:1,month:0,year:1447};}
+}
+function displayNum(n){return language==='en'?String(n):toBn(n);}
+function calendarParts(d,lang){
+ if(lang==='bn'){const b=bnDate(d);return {day:b.day,month:bnMonths[b.month],year:b.year};}
+ if(lang==='ar'){const h=hijriDate(d);return {day:h.day,month:hijriBn[h.month]||'',year:h.year};}
+ return {day:d.getDate(),month:enMonths[d.getMonth()],year:d.getFullYear()};
+}
+function numberFor(n,lang){return lang==='en'?String(n):toBn(n);}
+function calendarLabel(d,lang,withDay=false){
+ const x=calendarParts(d,lang),yr=numberFor(x.year,lang),dy=numberFor(x.day,lang);
+ return withDay?`${dy} ${x.month} ${yr}`:`${yr} • ${x.month}`;
+}
+function langClass(lang){return lang==='en'?'date-en':lang==='bn'?'date-bn':'date-hijri';}
+function coloredCalendarLabel(d,lang,withDay=false){return `<span class="${langClass(lang)}">${calendarLabel(d,lang,withDay)}</span>`;}
+function otherCalendarLabels(d,primary){
+ return ['en','bn','ar'].filter(k=>k!==primary).map(k=>coloredCalendarLabel(d,k)).join('');
+}
+function updateLanguage(){
+ const s=strings[language];$('topBarTitle').textContent=s.title;$('jumpTodayBtn').textContent=s.today;
+ $('prevMonthBtn').textContent=s.prev;$('nextMonthBtn').textContent=s.next;$('allMonthsBtn').textContent=s.all;
+ $('moonLabel').textContent=s.moon;$('holidayTitle').textContent=s.holiday;
+ document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b.dataset.lang===language));
+ renderHome();if($('monthView').classList.contains('active'))renderMonth();
+}
+function renderHome(){
+ $('heroYearText').textContent=`${strings[language].year} ${displayNum(viewYear)}`;
+ const yearStart=new Date(viewYear,0,1,12),yearEnd=new Date(viewYear,11,31,12),bStart=bnDate(yearStart),bEnd=bnDate(yearEnd),hStart=hijriDate(yearStart),hEnd=hijriDate(yearEnd);
+ $('heroSubText').textContent=`বাংলা ${toBn(bStart.year)}–${toBn(bEnd.year)} • হিজরি ${toBn(hStart.year)}–${toBn(hEnd.year)}`;
+ $('monthsGrid').innerHTML='';
+ for(let m=0;m<12;m++){
+  const d=new Date(viewYear,m,1,12),b=bnDate(d),h=hijriDate(d),isCurrent=viewYear===today.getFullYear()&&m===today.getMonth();
+  const card=document.createElement('button');card.type='button';card.className='month-card'+(isCurrent?' current-month-card':'');
+  const main=calendarLabel(d,language),others=otherCalendarLabels(d,language);
+  card.innerHTML=`${isCurrent?`<span class="current-badge">${strings[language].current}</span>`:''}<span class="cal-svg-icon">🗓️</span><span class="card-primary-name ${langClass(language)}">${main}</span><span class="card-secondary-name">${others}</span>`;
+  card.addEventListener('click',()=>{viewMonth=m;openMonth();});$('monthsGrid').appendChild(card);
+ }
+}
+function openMonth(){$('homeView').classList.add('hidden');$('monthView').classList.add('active');$('backHomeBtn').style.display='inline-flex';renderMonth();window.scrollTo(0,0);}
+function openHome(){$('monthView').classList.remove('active');$('homeView').classList.remove('hidden');$('backHomeBtn').style.display='none';renderHome();window.scrollTo(0,0);}
+function renderMonth(){
+ const first=new Date(viewYear,viewMonth,1,12),last=new Date(viewYear,viewMonth+1,0,12),days=last.getDate();
+ const b1=bnDate(first),b2=bnDate(last),h1=hijriDate(first),h2=hijriDate(last);
+ $('pTitleMain').textContent=calendarLabel(first,language).replace(/^[^•]+• /,'')+' '+numberFor(calendarParts(first,language).year,language);$('pTitleMain').className='p-title-main '+langClass(language);
+ const range=(a,b,lang)=>{
+   const x=calendarParts(a,lang),y=calendarParts(b,lang),yr=x.year===y.year?numberFor(x.year,lang):`${numberFor(x.year,lang)}/${numberFor(y.year,lang)}`;
+   return `${x.month}${x.month===y.month?'':` – ${y.month}`} ${yr}`;
+ };
+ const secondary=['en','bn','ar'].filter(k=>k!==language);
+ $('pTitleSub1').innerHTML=coloredCalendarLabel(first,secondary[0]).replace(calendarLabel(first,secondary[0]),range(first,last,secondary[0]));
+ $('pTitleSub2').innerHTML=coloredCalendarLabel(first,secondary[1]).replace(calendarLabel(first,secondary[1]),range(first,last,secondary[1]));
+ $('pTitleSub1').className='p-badge-sub1 '+langClass(secondary[0]);$('pTitleSub2').className='p-badge-sub2 '+langClass(secondary[1]);
+ $('hOffsetVal').textContent=(hijriOffset>0?'+':'')+displayNum(hijriOffset);
+ $('hijriStatus').textContent=hijriOffset===0?'🌙 হিজরি তারিখ: জ্যোতির্বৈজ্ঞানিক হিসাব অনুযায়ী (আনুমানিক)। জাতীয় চাঁদ দেখা কমিটির ঘোষণার সঙ্গে না মিললে −১ বা +১ চাপুন; সেটিংস এই ডিভাইসে সংরক্ষিত থাকবে।':`🌙 হিজরি তারিখে ${hijriOffset>0?'+১ দিন':'−১ দিন'} সমন্বয় করা আছে। সমন্বয়টি এই ডিভাইসে সংরক্ষিত। এটি জাতীয় চাঁদ দেখা কমিটির সরাসরি নিশ্চিত ঘোষণা নয়।`;
+ $('legendDots').innerHTML=`<span class="lang-tag lang-tag-en">● ${strings[language].english}</span><span class="lang-tag lang-tag-bn">● ${strings[language].bangla}</span><span class="lang-tag lang-tag-ar">● ${strings[language].arabic}</span><span class="lang-tag lang-tag-hol">● ${strings[language].hol}</span>`;
+ $('miniWeekdays').innerHTML=(language==='en'?weekdaysEn:weekdays).map((w,i)=>`<div class="${i===5||i===6?'wk':''}">${w}</div>`).join('');
+ const grid=$('miniDaysGrid');grid.innerHTML='';
+ for(let i=0;i<first.getDay();i++){const e=document.createElement('div');e.className='m-cell empty';grid.appendChild(e);}
+ for(let day=1;day<=days;day++){
+  const d=new Date(viewYear,viewMonth,day,12),key=dateKey(d),holiday=holidays[key],weekend=d.getDay()===5||d.getDay()===6;
+  const cell=document.createElement('button');cell.type='button';cell.className='m-cell'+(weekend?' weekend':'')+(holiday?' holiday':'')+(sameDay(d,today)?' today':'')+(sameDay(d,selectedDate)?' selected':'');
+  cell.setAttribute('aria-label',`${enMonths[viewMonth]} ${day}${holiday?', '+holiday:''}`);
+  const primary=calendarParts(d,language);
+  const otherLangs=['en','bn','ar'].filter(k=>k!==language);
+  cell.innerHTML=`${holiday?'<span class="h-dot" aria-hidden="true">🎉</span>':''}<span class="m-main-day ${langClass(language)}">${numberFor(primary.day,language)}</span><span class="m-sub"><span class="m-sub1 ${langClass(otherLangs[0])}">${calendarLabel(d,otherLangs[0],true)}</span><span class="m-sub2 ${langClass(otherLangs[1])}">${calendarLabel(d,otherLangs[1],true)}</span></span>`;
+  cell.addEventListener('click',()=>{selectedDate=d;renderMonth();});grid.appendChild(cell);
+ }
+ const primarySelected=calendarLabel(selectedDate,language,true);
+ const otherSelected=otherCalendarLabels(selectedDate,language);
+ const selectedHoliday=holidays[dateKey(selectedDate)];
+ $('miniSelected').innerHTML=`<strong class="${langClass(language)}">${primarySelected}</strong><span>${otherSelected}</span>`;
+ const list=Object.entries(holidays).filter(([k])=>k.startsWith(`${viewYear}-${String(viewMonth+1).padStart(2,'0')}-`));
+ $('miniHolidayList').innerHTML=list.length?list.map(([k,v])=>{const [yy,mm,dd]=k.split('-').map(Number);const date=new Date(yy,mm-1,dd,12);return `<div class="mini-h-badge"><span class="mini-h-date">${toBn(dd)} ${gregorianBnMonths[mm-1]}</span><span class="mini-h-reason">সরকারি ছুটি — ${v.replace(/\*$/,'')}</span></div>`;}).join(''):`<span>${strings[language].noHoliday}</span>`;
+}
+$('backHomeBtn').addEventListener('click',openHome);$('allMonthsBtn').addEventListener('click',openHome);
+$('prevYearBtn').addEventListener('click',()=>{viewYear--;renderHome();});$('nextYearBtn').addEventListener('click',()=>{viewYear++;renderHome();});
+$('prevMonthBtn').addEventListener('click',()=>{viewMonth--;if(viewMonth<0){viewMonth=11;viewYear--;}renderMonth();});
+$('nextMonthBtn').addEventListener('click',()=>{viewMonth++;if(viewMonth>11){viewMonth=0;viewYear++;}renderMonth();});
+$('jumpTodayBtn').addEventListener('click',()=>{viewYear=today.getFullYear();viewMonth=today.getMonth();selectedDate=new Date(today);if($('monthView').classList.contains('active'))renderMonth();else{renderHome();openMonth();}});
+$('hMinus').addEventListener('click',()=>{hijriOffset=-1;saveHijriOffset();renderHome();renderMonth();});$('hPlus').addEventListener('click',()=>{hijriOffset=1;saveHijriOffset();renderHome();renderMonth();});
+document.querySelectorAll('.lang-btn').forEach(b=>b.addEventListener('click',()=>{language=b.dataset.lang;updateLanguage();}));
+renderHome();updateLanguage();
+// Keep the calendar date fresh when the page stays open across midnight.
+setInterval(refreshToday,60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshToday();});
+window.addEventListener('focus',refreshToday);
+})();
+</script>
+</body>
+</html>
